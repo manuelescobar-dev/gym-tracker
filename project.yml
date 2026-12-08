@@ -1,0 +1,42 @@
+name: GymTracker
+options:
+  bundleIdPrefix: dev.manuelescobar
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  GymTracker:
+    type: application
+    platform: iOS
+    sources: [GymTracker]
+    info:
+      path: GymTracker/Info.plist
+      properties:
+        CFBundleDisplayName: Gym Tracker
+        UILaunchScreen:
+          UIColorName: ""
+        UIBackgroundModes: [audio]
+        UIUserInterfaceStyle: Dark
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.manuelescobar.GymTracker
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    scheme:
+      testTargets: [GymTrackerTests]
+  GymTrackerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [GymTrackerTests]
+    dependencies:
+      - target: GymTracker
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
