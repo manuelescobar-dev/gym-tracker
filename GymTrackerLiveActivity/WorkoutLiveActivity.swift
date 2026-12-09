@@ -13,7 +13,7 @@ struct GymTrackerWidgets: WidgetBundle {
 struct WorkoutLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: WorkoutActivityAttributes.self) { context in
-            LockScreenView(state: context.state)
+            LockScreenView(state: context.state, isStale: context.isStale)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 16)
                 .activityBackgroundTint(.black)
@@ -29,7 +29,7 @@ struct WorkoutLiveActivity: Widget {
                 DynamicIslandExpandedRegion(.center) {
                     VStack(spacing: 2) {
                         PhaseLabel(state: state)
-                        Countdown(state: state)
+                        Countdown(state: state, isStale: context.isStale)
                             .font(.system(size: 34, weight: .medium, design: .rounded))
                     }
                 }
@@ -47,7 +47,7 @@ struct WorkoutLiveActivity: Widget {
                     .font(.system(size: 10, weight: .bold))
                     .foregroundStyle(state.phase.color)
             } compactTrailing: {
-                Countdown(state: state)
+                Countdown(state: state, isStale: context.isStale)
                     .font(.system(.body, design: .rounded, weight: .semibold))
                     .foregroundStyle(state.phase.color)
                     .frame(maxWidth: 52)
@@ -64,8 +64,17 @@ struct WorkoutLiveActivity: Widget {
 
 private struct LockScreenView: View {
     let state: WorkoutActivityAttributes.ContentState
+    let isStale: Bool
 
     var body: some View {
+        if isStale {
+            StaleView()
+        } else {
+            content
+        }
+    }
+
+    private var content: some View {
         HStack(spacing: 16) {
             PhaseRing(state: state, lineWidth: 6)
                 .frame(width: 54, height: 54)
@@ -87,6 +96,26 @@ private struct LockScreenView: View {
     }
 }
 
+/// Shown when an update didn't arrive in time, instead of a countdown stuck at 0:00.
+private struct StaleView: View {
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "arrow.clockwise.circle.fill")
+                .font(.system(size: 34))
+                .foregroundStyle(.white.opacity(0.5))
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Workout running")
+                    .font(.system(.headline, design: .rounded))
+                    .foregroundStyle(.white)
+                Text("Open Gym Tracker to see the current phase")
+                    .font(.system(.footnote, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.55))
+            }
+            Spacer(minLength: 0)
+        }
+    }
+}
+
 // MARK: - Pieces
 
 private struct PhaseLabel: View {
@@ -102,10 +131,13 @@ private struct PhaseLabel: View {
 
 private struct Countdown: View {
     let state: WorkoutActivityAttributes.ContentState
+    var isStale = false
 
     var body: some View {
         Group {
-            if state.phase == .done {
+            if isStale {
+                Text("–:––")
+            } else if state.phase == .done {
                 Text("0:00")
             } else if state.isPaused {
                 Text(clock(state.pausedRemaining))

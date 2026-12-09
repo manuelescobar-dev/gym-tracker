@@ -16,15 +16,20 @@
 		3645FEF253390EB55141D460 /* WorkoutConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5B765BD3EE06B5BB0DE5B06 /* WorkoutConfig.swift */; };
 		45AE4370377F94C8F294D298 /* WorkoutActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C429DABB8683A508D2748400 /* WorkoutActivityAttributes.swift */; };
 		4E133A888CDDC275BD4FEC51 /* WorkoutTimerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900347237DF088D5A8003334 /* WorkoutTimerTests.swift */; };
+		5668099072E6EF214D100EDF /* WorkoutSessionKeeper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A41B1CB6F0746D1A470AB42B /* WorkoutSessionKeeper.swift */; };
 		575D2C45DCC70D601AF885D4 /* WorkoutLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADB18A9B4748D963DF8DD026 /* WorkoutLiveActivity.swift */; };
+		5AD46403B6BE33AFE307809E /* CueDesignTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12C31F66A32684DEF743EC23 /* CueDesignTests.swift */; };
 		5DE67B4EE3A5693845BD9755 /* GymTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CBAA400355C8A951C1229F9 /* GymTrackerApp.swift */; };
 		5EA8134AA80C1EF4755614EE /* GymTrackerLiveActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 08A7DBA9E40243D319EC35F2 /* GymTrackerLiveActivity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		6703237A7125FCC4A687421D /* UsageStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC087EBC4B0B1E85C776D014 /* UsageStats.swift */; };
 		67B8FB032ED3DF156E36114A /* WorkoutTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EDB0E0B69923249CBC62E0 /* WorkoutTimer.swift */; };
 		6946FA173954521F1F89602A /* ConfigView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1071C5485F5D7A949369A0C7 /* ConfigView.swift */; };
 		7CD4EDC312C9BC04F73888C0 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2DD2993A18C704A7EB22181 /* HomeView.swift */; };
+		8F8708520C960622DB934669 /* WorkoutModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64EC78A32F4E17BE2FAE869C /* WorkoutModelTests.swift */; };
 		9924C5F21CBF94E65377B533 /* ToneSynth.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE308E571F08BAE9DB1DE186 /* ToneSynth.swift */; };
 		9A6099D5A852720ED338867F /* ClockRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7760C179203BC4706FB57825 /* ClockRing.swift */; };
+		A4AD56870DED5A2B67314D80 /* AudioSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B42E5774FFFFD227CFF43742 /* AudioSessionTests.swift */; };
+		A8103F8BB6BEE9F2EF2AF773 /* ActivityContentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50488DDA8BFD832BE246377D /* ActivityContentTests.swift */; };
 		ACCC10574C6EDD7DECCC6FE0 /* UsageStatsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E503C532BB6C82A68B13F742 /* UsageStatsTests.swift */; };
 		B72C129F64ECFA522C7613A3 /* TimelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A71DC5851B415DE7618C9EB /* TimelineTests.swift */; };
 		C72ACAF8347F33CF0BCED21B /* Phase.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4BF678BFD8E3597003036BE /* Phase.swift */; };
@@ -68,9 +73,12 @@
 /* Begin PBXFileReference section */
 		08A7DBA9E40243D319EC35F2 /* GymTrackerLiveActivity.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = GymTrackerLiveActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		1071C5485F5D7A949369A0C7 /* ConfigView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigView.swift; sourceTree = "<group>"; };
+		12C31F66A32684DEF743EC23 /* CueDesignTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CueDesignTests.swift; sourceTree = "<group>"; };
 		1ECCF358A57CD95BDB0CE647 /* ValueWheels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValueWheels.swift; sourceTree = "<group>"; };
 		441CFFEE39628752B48F54D3 /* Timeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Timeline.swift; sourceTree = "<group>"; };
+		50488DDA8BFD832BE246377D /* ActivityContentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityContentTests.swift; sourceTree = "<group>"; };
 		572E030206D43CA9819765F9 /* LiveActivityController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityController.swift; sourceTree = "<group>"; };
+		64EC78A32F4E17BE2FAE869C /* WorkoutModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutModelTests.swift; sourceTree = "<group>"; };
 		6A71DC5851B415DE7618C9EB /* TimelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineTests.swift; sourceTree = "<group>"; };
 		6F088548B9C526C109BE717C /* GymTracker.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GymTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		72019A364D81F7EC83762B6A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -81,10 +89,12 @@
 		900347237DF088D5A8003334 /* WorkoutTimerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTimerTests.swift; sourceTree = "<group>"; };
 		A01C70B5B48C8F042B546131 /* ActivityIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityIntents.swift; sourceTree = "<group>"; };
 		A2DD2993A18C704A7EB22181 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		A41B1CB6F0746D1A470AB42B /* WorkoutSessionKeeper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSessionKeeper.swift; sourceTree = "<group>"; };
 		A4BF678BFD8E3597003036BE /* Phase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase.swift; sourceTree = "<group>"; };
 		ADB18A9B4748D963DF8DD026 /* WorkoutLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutLiveActivity.swift; sourceTree = "<group>"; };
 		ADD42D69A630BFBE49D64EED /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		AE308E571F08BAE9DB1DE186 /* ToneSynth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToneSynth.swift; sourceTree = "<group>"; };
+		B42E5774FFFFD227CFF43742 /* AudioSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionTests.swift; sourceTree = "<group>"; };
 		BC087EBC4B0B1E85C776D014 /* UsageStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageStats.swift; sourceTree = "<group>"; };
 		C429DABB8683A508D2748400 /* WorkoutActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutActivityAttributes.swift; sourceTree = "<group>"; };
 		CF205FC705C0D47F033C8C30 /* GymTrackerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GymTrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -92,6 +102,7 @@
 		E503C532BB6C82A68B13F742 /* UsageStatsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageStatsTests.swift; sourceTree = "<group>"; };
 		F5B765BD3EE06B5BB0DE5B06 /* WorkoutConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutConfig.swift; sourceTree = "<group>"; };
 		F8294FD6AF227B89E206B0CC /* RoutineStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutineStoreTests.swift; sourceTree = "<group>"; };
+		FCE856712D5985A5593A9324 /* GymTracker.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GymTracker.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -108,9 +119,13 @@
 		2C3466BA31C162AF41BF6F47 /* GymTrackerTests */ = {
 			isa = PBXGroup;
 			children = (
+				50488DDA8BFD832BE246377D /* ActivityContentTests.swift */,
+				B42E5774FFFFD227CFF43742 /* AudioSessionTests.swift */,
+				12C31F66A32684DEF743EC23 /* CueDesignTests.swift */,
 				F8294FD6AF227B89E206B0CC /* RoutineStoreTests.swift */,
 				6A71DC5851B415DE7618C9EB /* TimelineTests.swift */,
 				E503C532BB6C82A68B13F742 /* UsageStatsTests.swift */,
+				64EC78A32F4E17BE2FAE869C /* WorkoutModelTests.swift */,
 				900347237DF088D5A8003334 /* WorkoutTimerTests.swift */,
 			);
 			path = GymTrackerTests;
@@ -138,6 +153,7 @@
 			isa = PBXGroup;
 			children = (
 				72019A364D81F7EC83762B6A /* Assets.xcassets */,
+				FCE856712D5985A5593A9324 /* GymTracker.entitlements */,
 				7CBAA400355C8A951C1229F9 /* GymTrackerApp.swift */,
 				ADD42D69A630BFBE49D64EED /* Info.plist */,
 				7E3663C4B55C83D161C929DD /* Audio */,
@@ -174,6 +190,7 @@
 			isa = PBXGroup;
 			children = (
 				572E030206D43CA9819765F9 /* LiveActivityController.swift */,
+				A41B1CB6F0746D1A470AB42B /* WorkoutSessionKeeper.swift */,
 				84EDB0E0B69923249CBC62E0 /* WorkoutTimer.swift */,
 			);
 			path = Engine;
@@ -327,6 +344,7 @@
 				266833835A67B8FB79B03792 /* ValueWheels.swift in Sources */,
 				45AE4370377F94C8F294D298 /* WorkoutActivityAttributes.swift in Sources */,
 				3645FEF253390EB55141D460 /* WorkoutConfig.swift in Sources */,
+				5668099072E6EF214D100EDF /* WorkoutSessionKeeper.swift in Sources */,
 				67B8FB032ED3DF156E36114A /* WorkoutTimer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -346,9 +364,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A8103F8BB6BEE9F2EF2AF773 /* ActivityContentTests.swift in Sources */,
+				A4AD56870DED5A2B67314D80 /* AudioSessionTests.swift in Sources */,
+				5AD46403B6BE33AFE307809E /* CueDesignTests.swift in Sources */,
 				1237E38B9B5362E9C5339B57 /* RoutineStoreTests.swift in Sources */,
 				B72C129F64ECFA522C7613A3 /* TimelineTests.swift in Sources */,
 				ACCC10574C6EDD7DECCC6FE0 /* UsageStatsTests.swift in Sources */,
+				8F8708520C960622DB934669 /* WorkoutModelTests.swift in Sources */,
 				4E133A888CDDC275BD4FEC51 /* WorkoutTimerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -374,6 +396,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = GymTracker/GymTracker.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = H4UDYAT2L2;
@@ -567,6 +590,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = GymTracker/GymTracker.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = H4UDYAT2L2;

@@ -13,6 +13,11 @@ targets:
     type: application
     platform: iOS
     sources: [GymTracker, Shared]
+    entitlements:
+      path: GymTracker/GymTracker.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
     dependencies:
       - target: GymTrackerLiveActivity
     info:
@@ -22,7 +27,9 @@ targets:
         NSSupportsLiveActivities: true
         UILaunchScreen:
           UIColorName: ""
-        UIBackgroundModes: [audio]
+        UIBackgroundModes: [audio, workout-processing]
+        NSHealthShareUsageDescription: Gym Tracker runs a workout session so the lock screen can follow your routine.
+        NSHealthUpdateUsageDescription: Gym Tracker runs a workout session so the lock screen can follow your routine. Workouts aren't saved.
         UIUserInterfaceStyle: Dark
         UIRequiresFullScreen: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]

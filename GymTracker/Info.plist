@@ -20,11 +20,16 @@
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Gym Tracker runs a workout session so the lock screen can follow your routine.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Gym Tracker runs a workout session so the lock screen can follow your routine. Workouts aren't saved.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
+		<string>workout-processing</string>
 	</array>
 	<key>UILaunchScreen</key>
 	<dict>
