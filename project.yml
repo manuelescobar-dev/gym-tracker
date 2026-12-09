@@ -12,11 +12,14 @@ targets:
   GymTracker:
     type: application
     platform: iOS
-    sources: [GymTracker]
+    sources: [GymTracker, Shared]
+    dependencies:
+      - target: GymTrackerLiveActivity
     info:
       path: GymTracker/Info.plist
       properties:
         CFBundleDisplayName: Gym Tracker
+        NSSupportsLiveActivities: true
         UILaunchScreen:
           UIColorName: ""
         UIBackgroundModes: [audio]
@@ -33,6 +36,22 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
     scheme:
       testTargets: [GymTrackerTests]
+  GymTrackerLiveActivity:
+    type: app-extension
+    platform: iOS
+    sources: [GymTrackerLiveActivity, Shared]
+    info:
+      path: GymTrackerLiveActivity/Info.plist
+      properties:
+        CFBundleDisplayName: Gym Tracker
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.manuelescobar.GymTracker.LiveActivity
+        DEVELOPMENT_TEAM: H4UDYAT2L2
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
   GymTrackerTests:
     type: bundle.unit-test
     platform: iOS

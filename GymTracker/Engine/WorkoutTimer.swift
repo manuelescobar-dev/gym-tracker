@@ -61,15 +61,14 @@ final class WorkoutTimer {
     }
 
     func start() {
-        guard !segments.isEmpty else { return }
-        if state == .finished || state == .idle { reset() }
-        guard state != .running else { return }
-        let fresh = elapsed == 0
+        guard !segments.isEmpty, state != .running else { return }
+        let fresh = state == .idle || state == .finished
+        if fresh { reset() }
         state = .running
         resumedAt = now()
         if fresh, let first = segments.first {
-            onEvent?(.phaseStarted(first.phase))
             lastWholeSecond = first.duration
+            onEvent?(.phaseStarted(first.phase))
         }
         startLoop()
     }
@@ -86,6 +85,34 @@ final class WorkoutTimer {
 
     func toggle() { state == .running ? pause() : start() }
 
+    var isActive: Bool { state == .running || state == .paused }
+
+    /// Jumps to the start of the next phase; on the last phase, finishes the workout.
+    func skip() {
+        guard isActive else { return }
+        let next = index + 1
+        jump(to: next < segments.count ? Double(segments[next].start) : Double(totalDuration))
+    }
+
+    /// Restarts the current phase, or goes to the previous one if it only just started.
+    func back() {
+        guard isActive, let current else { return }
+        if state == .running { tick() }
+        let into = elapsed - Double(current.start)
+        let target = (into > 2 || index == 0) ? current.start : segments[index - 1].start
+        jump(to: Double(target))
+    }
+
+    private func jump(to time: TimeInterval) {
+        elapsed = time
+        elapsedBeforeResume = time
+        if state == .running { resumedAt = now() }
+        guard time < Double(totalDuration) else { return finish() }
+        index = segments.lastIndex { Double($0.start) <= time } ?? 0
+        lastWholeSecond = segments[index].duration
+        onEvent?(.phaseStarted(segments[index].phase))
+    }
+
     func stop() {
         loop?.cancel()
         reset()
@@ -99,15 +126,7 @@ final class WorkoutTimer {
         guard state == .running, let resumedAt else { return }
         elapsed = elapsedBeforeResume + now().timeIntervalSince(resumedAt)
 
-        if elapsed >= Double(totalDuration) {
-            elapsed = Double(totalDuration)
-            index = segments.count - 1
-            loop?.cancel()
-            self.resumedAt = nil
-            state = .finished
-            onEvent?(.finished)
-            return
-        }
+        if elapsed >= Double(totalDuration) { return finish() }
 
         let newIndex = segments.lastIndex { Double($0.start) <= elapsed } ?? 0
         if newIndex != index {
@@ -121,6 +140,15 @@ final class WorkoutTimer {
             lastWholeSecond = whole
             if (1...3).contains(whole) { onEvent?(.tick(whole)) }
         }
+    }
+
+    private func finish() {
+        elapsed = Double(totalDuration)
+        index = segments.count - 1
+        loop?.cancel()
+        resumedAt = nil
+        state = .finished
+        onEvent?(.finished)
     }
 
     private func reset() {

@@ -6,11 +6,15 @@ struct HomeView: View {
 
     private var timer: WorkoutTimer { model.timer }
     private var isIdle: Bool { timer.state == .idle }
-    private var isActive: Bool { timer.state == .running || timer.state == .paused }
+    private var isActive: Bool { timer.isActive }
 
     var body: some View {
         VStack(spacing: 0) {
-            Spacer(minLength: 40)
+            topBar
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
+
+            Spacer(minLength: 24)
 
             ClockRing(
                 progress: isIdle ? 1 : timer.phaseProgress,
@@ -37,7 +41,7 @@ struct HomeView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.black)
         .sheet(isPresented: $showConfig) {
-            ConfigView(config: $model.config)
+            ConfigView(model: model)
         }
         #if DEBUG
         .onAppear {
@@ -49,13 +53,68 @@ struct HomeView: View {
         #endif
     }
 
+    // MARK: Top bar
+
+    private var topBar: some View {
+        HStack {
+            if isIdle {
+                routineMenu
+            } else {
+                CircleButton(symbol: "xmark", size: 44, enabled: true) { model.stop() }
+                    .accessibilityLabel("Stop")
+            }
+            Spacer()
+            if !isActive {
+                CircleButton(symbol: "slider.horizontal.3", size: 44, enabled: true) { showConfig = true }
+                    .accessibilityLabel("Configure")
+            }
+        }
+        .frame(height: 44)
+        .animation(.easeInOut(duration: 0.2), value: timer.state)
+    }
+
+    private var routineMenu: some View {
+        Menu {
+            ForEach(model.store.routines) { routine in
+                Button {
+                    model.select(routine.id)
+                } label: {
+                    if routine.id == model.store.selectedID {
+                        Label(routine.displayName, systemImage: "checkmark")
+                    } else {
+                        Text(routine.displayName)
+                    }
+                }
+            }
+            Divider()
+            Button {
+                model.newRoutine()
+                showConfig = true
+            } label: {
+                Label("New Routine", systemImage: "plus")
+            }
+        } label: {
+            HStack(spacing: 6) {
+                Text(model.store.selected.displayName)
+                    .lineLimit(1)
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(.secondary)
+            }
+            .font(.system(.headline, design: .rounded))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 16)
+            .frame(height: 44)
+            .background(.white.opacity(0.1), in: Capsule())
+        }
+    }
+
     // MARK: Controls
 
     private var controls: some View {
-        HStack(spacing: 44) {
-            CircleButton(symbol: "stop.fill", size: 64, enabled: !isIdle) {
-                model.stop()
-            }
+        HStack(spacing: 40) {
+            CircleButton(symbol: "backward.end.fill", size: 64, enabled: isActive) { model.back() }
+                .accessibilityLabel("Back")
 
             Button {
                 model.toggle()
@@ -73,10 +132,8 @@ struct HomeView: View {
             .animation(.easeInOut(duration: 0.4), value: ringColor)
             .accessibilityLabel(timer.state == .running ? "Pause" : "Start")
 
-            CircleButton(symbol: "slider.horizontal.3", size: 64, enabled: !isActive) {
-                showConfig = true
-            }
-            .accessibilityLabel("Configure")
+            CircleButton(symbol: "forward.end.fill", size: 64, enabled: isActive) { model.skip() }
+                .accessibilityLabel("Skip")
         }
     }
 

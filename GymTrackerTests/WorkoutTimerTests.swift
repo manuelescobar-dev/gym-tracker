@@ -72,4 +72,64 @@ final class WorkoutTimerTests: XCTestCase {
         XCTAssertEqual(timer.elapsed, 0)
         XCTAssertEqual(events, [.phaseStarted(.countdown)])
     }
+
+    // MARK: Skip and back
+    // Timeline: countdown 0–3, exercise 3–8, rest 8–11, exercise 11–16, rest 16–19.
+
+    func testSkipJumpsToNextPhase() {
+        timer.start()
+        advance(1)
+        timer.skip()
+        XCTAssertEqual(timer.phase, .exercise)
+        XCTAssertEqual(timer.elapsed, 3, accuracy: 0.001)
+        XCTAssertEqual(events.last, .phaseStarted(.exercise))
+        advance(1)
+        XCTAssertEqual(timer.elapsed, 4, accuracy: 0.001)
+    }
+
+    func testSkipOnLastPhaseFinishes() {
+        timer.start()
+        advance(17)
+        timer.skip()
+        XCTAssertEqual(timer.state, .finished)
+        XCTAssertEqual(events.last, .finished)
+    }
+
+    func testBackRestartsPhaseAfterTwoSeconds() {
+        timer.start()
+        advance(6) // 3 s into the first exercise
+        timer.back()
+        XCTAssertEqual(timer.phase, .exercise)
+        XCTAssertEqual(timer.elapsed, 3, accuracy: 0.001)
+        XCTAssertEqual(events.last, .phaseStarted(.exercise))
+    }
+
+    func testBackGoesToPreviousPhaseEarly() {
+        timer.start()
+        advance(9) // 1 s into the first rest
+        timer.back()
+        XCTAssertEqual(timer.phase, .exercise)
+        XCTAssertEqual(timer.elapsed, 3, accuracy: 0.001)
+    }
+
+    func testSkipWhilePausedStaysPaused() {
+        timer.start()
+        advance(1)
+        timer.pause()
+        timer.skip()
+        date += 50
+        timer.tick()
+        XCTAssertEqual(timer.state, .paused)
+        XCTAssertEqual(timer.elapsed, 3, accuracy: 0.001)
+        timer.start()
+        advance(2)
+        XCTAssertEqual(timer.elapsed, 5, accuracy: 0.001)
+    }
+
+    func testSkipAndBackIgnoredWhenIdle() {
+        timer.skip()
+        timer.back()
+        XCTAssertEqual(timer.state, .idle)
+        XCTAssertTrue(events.isEmpty)
+    }
 }

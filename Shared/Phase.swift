@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum Phase: String, CaseIterable, Sendable {
+enum Phase: String, CaseIterable, Codable, Sendable {
     case countdown, warmup, exercise, rest, recovery, cooldown, done
 
     var title: String {
